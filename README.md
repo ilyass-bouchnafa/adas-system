@@ -290,7 +290,7 @@ RLMD masks are not directly compatible with YOLO-Seg. A preprocessing pipeline i
 
 ### Training Process
 
-See [`models/lane_detection/training.ipynb`](models/lane_detection/YOLOv11_Seg.ipynb) for complete training code.
+See [`models/lane_detection/training.ipynb`](models/lane-detection/YOLOv11_Seg.ipynb) for complete training code.
 
 ```python
 from ultralytics import YOLO
