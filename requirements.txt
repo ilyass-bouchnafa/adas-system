@@ -1,0 +1,28 @@
+# Core Dependencies
+ultralytics==8.0.196
+opencv-python==4.8.1.78
+numpy==1.24.3
+filterpy==1.4.5
+lap==0.4.0
+
+# Deep Learning
+torch==2.0.1
+torchvision==0.15.2
+
+# Jupyter Support (optional)
+jupyter==1.0.0
+notebook==7.0.6
+ipywidgets==8.1.1
+
+# Utilities
+tqdm==4.66.1
+matplotlib==3.7.3
+seaborn==0.13.0
+pandas==2.0.3
+
+# Video Processing
+moviepy==1.0.3
+
+# Optional: GPU acceleration
+# onnxruntime-gpu==1.16.0
+# tensorrt==8.6.1
