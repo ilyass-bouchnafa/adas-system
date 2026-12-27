@@ -16,7 +16,7 @@
 [Documentation](#-technical-details) •
 [Contact](#-contact)
 
-<img src="assets/demo.gif" alt="ADAS Demo" width="800"/>
+<img src="assets/demo_day.gif" alt="ADAS Demo" width="800"/>
 
 *Real-time lane detection, object tracking, and ADAS decision visualization*
 
@@ -50,7 +50,7 @@ This project implements a comprehensive **Advanced Driver Assistance System (ADA
 - ⚠️ **Lane Departure Warning System**
 - 🎯 **Collision Risk Assessment**
 
-The system combines computer vision, deep learning, and perspective geometry to replicate functionalities found in modern autonomous vehicles like Tesla Autopilot and Mercedes Drive Pilot.
+The system combines computer vision, deep learning, and perspective geometry to reproduce, as a learning project, driver assistance features found in modern cars.
 
 ---
 
@@ -157,11 +157,11 @@ The system combines computer vision, deep learning, and perspective geometry to 
 </td>
 <td width="50%">
 
-#### 🎯 **Production-Ready Architecture**
+#### 🎯 **Robust Perception Pipeline**
 - **Hybrid distance estimation** combining perspective and bbox methods
 - **Kalman filtering** for smooth, stable measurements
 - **ByteTrack algorithm** for robust multi-object tracking
-- **Optimized inference** (~2ms lane detection, 45+ FPS overall)
+- **Lightweight lane model** (YOLOv11 Nano, ~5 ms inference per image on GPU)
 
 </td>
 </tr>
@@ -183,6 +183,27 @@ The system combines computer vision, deep learning, and perspective geometry to 
 - **Smoothed Measurements**: Moving average filter reduces estimation noise
 - **Hierarchical Position Classification**: Dual-level system (basic + detailed) for different decision contexts
 - **Proactive Safety Warnings**: Predicts potential hazards before they become critical
+
+---
+
+## 🚀 Installation
+
+```bash
+git clone https://github.com/ilyass-bouchnafa/adas-system.git
+cd adas-system
+pip install -r requirements.txt
+```
+
+Before running, set the paths at the top of `adas-system.py` to your own files:
+
+- `lane_model`: path to the lane model, for example `models/lane-detection/best.pt` (or `best_rain_night.pt` for rain and night footage)
+- `video_path`: path to your dashcam video
+
+```bash
+python adas-system.py
+```
+
+The processed video is saved as `output_adas.mp4`. The notebook `adas-system.ipynb` contains the same pipeline step by step.
 
 ---
 
@@ -252,9 +273,9 @@ speed = (prev_distance - curr_distance) × fps
 | **Segmentation Type** | Instance Segmentation |
 | **Classes** | `solid`, `dashed` |
 | **Training Dataset** | RLMD (2,000+ images) |
-| **Detection mAP@0.5** | 72.3% |
-| **Segmentation mAP** | 64.0% |
-| **Inference Time** | ~2 ms/frame |
+| **Detection mAP@0.5** | 72.8% |
+| **Segmentation mAP@0.5** | 64.4% |
+| **Inference Time** | ~5 ms per image (GPU) |
 | **Model Size** | 2.8M parameters |
 
 ---
@@ -290,7 +311,7 @@ RLMD masks are not directly compatible with YOLO-Seg. A preprocessing pipeline i
 
 ### Training Process
 
-See [`models/lane_detection/training.ipynb`](models/lane-detection/YOLOv11_Seg.ipynb) for complete training code.
+See [`models/lane-detection/YOLOv11_Seg.ipynb`](models/lane-detection/YOLOv11_Seg.ipynb) for complete training code.
 
 ```python
 from ultralytics import YOLO
@@ -318,10 +339,10 @@ model.export(format="pt")
 
 | Metric | Value |
 |--------|-------|
-| Detection mAP@0.5 | **72.3%** |
-| Segmentation mAP | **64.0%** |
+| Detection mAP@0.5 | **72.8%** |
+| Segmentation mAP@0.5 | **64.4%** |
 | Model Parameters | **2.8M** |
-| Inference Time | **~2 ms** |
+| Inference Time | **~5 ms per image (GPU)** |
 
 ---
 
@@ -370,12 +391,28 @@ model.export(format="pt")
 
 ---
 
+## 📁 Project Structure
+
+```
+adas-system/
+├── adas-system.py              # Full ADAS pipeline (detection, tracking, decisions)
+├── adas-system.ipynb           # Same pipeline as a notebook
+├── models/lane-detection/
+│   ├── YOLOv11_Seg.ipynb       # Lane model training
+│   ├── best.pt                 # Lane model
+│   └── best_rain_night.pt      # Lane model fine-tuned for rain and night
+├── assets/                     # Demo GIFs
+└── requirements.txt
+```
+
+---
+
 ## 📄 License
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
 ```
-MIT License - Copyright (c) 2024 Ilyass Bouchnafa
+MIT License - Copyright (c) 2026 Ilyass Bouchnafa
 ```
 
 ---
@@ -388,7 +425,7 @@ MIT License - Copyright (c) 2024 Ilyass Bouchnafa
 
 [![Email](https://img.shields.io/badge/Email-ilyass.bouchnafa33%40gmail.com-red?style=for-the-badge&logo=gmail)](mailto:ilyass.bouchnafa33@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ilyass_Bouchnafa-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ilyass-b-394949364/)
-[![GitHub](https://img.shields.io/badge/GitHub-ilyass--bouchnafa-black?style=for-the-badge&logo=github)](https://github.com/ilyass-bouchnafa/adas-system)
+[![GitHub](https://img.shields.io/badge/GitHub-ilyass--bouchnafa-black?style=for-the-badge&logo=github)](https://github.com/ilyass-bouchnafa)
 
 </div>
 
